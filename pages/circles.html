@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>圈子 - MBAi</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/circles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="status-bar">
+            <div class="status-left"><span class="time">9:41</span></div>
+            <div class="status-right">
+                <i class="fas fa-signal"></i>
+                <i class="fas fa-wifi"></i>
+                <i class="fas fa-battery-full"></i>
+            </div>
+        </header>
+
+        <nav class="top-nav">
+            <div class="nav-left"><span class="page-title">圈子</span></div>
+            <div class="nav-right">
+                <button class="nav-icon create-btn" onclick="showCreateModal()">
+                    <i class="fas fa-plus"></i>
+                </button>
+            </div>
+        </nav>
+
+        <div class="category-tabs" id="categoryTabs"></div>
+
+        <main class="main-content scrollable" id="circlesMain"></main>
+
+        <nav class="bottom-nav">
+            <a href="../index.html" class="nav-item">
+                <i class="fas fa-compass"></i><span>发现</span>
+            </a>
+            <a href="connections.html" class="nav-item">
+                <i class="fas fa-project-diagram"></i><span>关系</span>
+            </a>
+            <a href="circles.html" class="nav-item active">
+                <i class="fas fa-users"></i><span>圈子</span>
+            </a>
+            <a href="profile.html" class="nav-item">
+                <i class="fas fa-user"></i><span>我的</span>
+            </a>
+        </nav>
+    </div>
+
+    <!-- 创建圈子弹窗 -->
+    <div class="modal-overlay" id="createModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>创建新圈子</h3>
+                <button class="close-btn" onclick="hideCreateModal()"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>圈子名称</label>
+                    <input type="text" placeholder="给圈子起个名字">
+                </div>
+                <div class="form-group">
+                    <label>圈子描述</label>
+                    <textarea placeholder="简单介绍一下这个圈子"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>圈子类型</label>
+                    <div class="type-selector">
+                        <button class="type-option active">运动</button>
+                        <button class="type-option">兴趣</button>
+                        <button class="type-option">商务</button>
+                        <button class="type-option">其他</button>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" onclick="hideCreateModal()">取消</button>
+                <button class="btn-primary">创建圈子</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 圈子详情弹窗 -->
+    <div class="program-modal-overlay" id="circleDetailOverlay" style="display:none" onclick="if(event.target===this)closeCircleDetail()">
+        <div class="program-modal" id="circleDetailModal"></div>
+    </div>
+
+    <script src="../js/data.js"></script>
+    <script>
+    var currentCategory = "all";
+
+    function renderTabs() {
+        var tabs = [
+            { key: "all", label: "全部" },
+            { key: "class", label: "班级" },
+            { key: "sports", label: "运动" },
+            { key: "interest", label: "兴趣" },
+            { key: "business", label: "商务" }
+        ];
+        var html = "";
+        for (var i = 0; i < tabs.length; i++) {
+            var t = tabs[i];
+            var count = t.key === "all" ? circlesData.length : circlesData.filter(function(c){return c.type===t.key}).length;
+            html += '<button class="tab-btn' + (currentCategory === t.key ? ' active' : '') + '" onclick="switchCategory(\'' + t.key + '\')">' + t.label + ' <span class="tab-count">' + count + '</span></button>';
+        }
+        document.getElementById("categoryTabs").innerHTML = html;
+    }
+
+    function getFiltered() {
+        if (currentCategory === "all") return circlesData;
+        return circlesData.filter(function(c) { return c.type === currentCategory; });
+    }
+
+    function renderCircles() {
+        var all = getFiltered();
+        var joined = all.filter(function(c){return c.joined});
+        var recommend = all.filter(function(c){return !c.joined});
+        var html = "";
+
+        if (joined.length > 0) {
+            html += '<section class="my-circles"><div class="section-header"><h3>我加入的圈子</h3><span class="count">' + joined.length + '个</span></div>';
+            html += '<div class="circles-horizontal-scroll">';
+            for (var i = 0; i < joined.length; i++) {
+                var c = joined[i];
+                html += '<div class="circle-card-mini" onclick="openCircleDetail(' + c.id + ')">';
+                html += '<div class="circle-icon">' + c.icon + '</div>';
+                html += '<span class="circle-name">' + c.name + '</span>';
+                html += '<span class="circle-activity">' + c.recentActivity + '</span>';
+                html += '</div>';
+            }
+            html += '</div></section>';
+        }
+
+        if (recommend.length > 0) {
+            html += '<section class="recommended-circles"><div class="section-header"><h3><i class="fas fa-sparkles"></i> 推荐圈子</h3></div><div class="circles-list">';
+            for (var j = 0; j < recommend.length; j++) {
+                var r = recommend[j];
+                html += '<div class="circle-card" onclick="openCircleDetail(' + r.id + ')">';
+                html += '<div class="circle-header"><div class="circle-icon-large">' + r.icon + '</div><div class="circle-info"><h4>' + r.name + '</h4><p>' + r.description + '</p></div></div>';
+                html += '<div class="circle-meta"><span class="member-count"><i class="fas fa-users"></i> ' + r.memberCount + '人</span><span class="school-tags">';
+                for (var k = 0; k < r.schools.length; k++) {
+                    html += '<span class="school-tag">' + r.schools[k] + '</span>';
+                }
+                html += '</span></div>';
+                html += '<button class="join-btn" onclick="event.stopPropagation();joinCircle(' + r.id + ',this)">加入</button>';
+                html += '</div>';
+            }
+            html += '</div></section>';
+        }
+
+        if (all.length === 0) {
+            html = '<div style="text-align:center;padding:60px 20px;color:#999;"><i class="fas fa-users" style="font-size:36px;margin-bottom:12px;display:block;"></i>该分类暂无圈子</div>';
+        }
+
+        document.getElementById("circlesMain").innerHTML = html;
+    }
+
+    function switchCategory(cat) {
+        currentCategory = cat;
+        renderTabs();
+        renderCircles();
+    }
+
+    function openCircleDetail(id) {
+        var c = circlesData.find(function(x){return x.id===id});
+        if (!c) return;
+        var schoolsHtml = "";
+        for (var i = 0; i < c.schools.length; i++) {
+            schoolsHtml += '<span class="pm-highlight-tag">' + c.schools[i] + '</span>';
+        }
+        var html = '<div class="pm-handle"><span></span></div>';
+        html += '<div class="pm-header">';
+        html += '<div style="width:56px;height:56px;border-radius:14px;background:#f0f2f5;display:flex;align-items:center;justify-content:center;font-size:28px;border:1px solid #e0e0e0;">' + c.icon + '</div>';
+        html += '<div class="pm-title-block"><h2>' + c.name + '</h2><div class="pm-ranking"><i class="fas fa-users"></i> ' + c.memberCount + '人 · ' + c.recentActivity + '活跃</div></div>';
+        html += '</div>';
+        html += '<div class="pm-highlights">' + schoolsHtml + '</div>';
+        html += '<div style="padding:0 20px 12px;"><div style="font-size:14px;color:#191919;line-height:1.7;">' + (c.detail || c.description) + '</div></div>';
+        if (c.nextEvent) {
+            html += '<div style="margin:0 20px 16px;padding:12px 16px;background:#f0f7ff;border-radius:8px;border-left:3px solid #0a66c2;">';
+            html += '<div style="font-size:12px;color:#0a66c2;font-weight:600;margin-bottom:4px;"><i class="fas fa-calendar-alt"></i> 近期活动</div>';
+            html += '<div style="font-size:13px;color:#191919;">' + c.nextEvent + '</div>';
+            html += '</div>';
+        }
+        html += '<div class="pm-apply-area">';
+        if (c.joined) {
+            html += '<button class="pm-apply-btn" style="background:#057642;" onclick="closeCircleDetail()"><i class="fas fa-comments"></i> 进入圈子</button>';
+        } else {
+            html += '<button class="pm-apply-btn" onclick="joinFromDetail(' + c.id + ')"><i class="fas fa-plus"></i> 加入圈子</button>';
+        }
+        html += '</div>';
+        document.getElementById("circleDetailModal").innerHTML = html;
+        document.getElementById("circleDetailOverlay").style.display = "flex";
+    }
+
+    function closeCircleDetail() {
+        var el = document.getElementById("circleDetailOverlay");
+        el.classList.add("closing");
+        setTimeout(function(){ el.style.display="none"; el.classList.remove("closing"); }, 250);
+    }
+
+    function joinCircle(id, btn) {
+        for (var i = 0; i < circlesData.length; i++) {
+            if (circlesData[i].id === id) { circlesData[i].joined = true; break; }
+        }
+        btn.textContent = "已加入";
+        btn.style.background = "#057642";
+        btn.style.color = "white";
+        btn.style.borderColor = "#057642";
+        setTimeout(function(){ renderTabs(); renderCircles(); }, 500);
+    }
+
+    function joinFromDetail(id) {
+        for (var i = 0; i < circlesData.length; i++) {
+            if (circlesData[i].id === id) { circlesData[i].joined = true; break; }
+        }
+        closeCircleDetail();
+        setTimeout(function(){ renderTabs(); renderCircles(); }, 300);
+    }
+
+    function showCreateModal() { document.getElementById("createModal").classList.add("active"); }
+    function hideCreateModal() { document.getElementById("createModal").classList.remove("active"); }
+
+    document.addEventListener("DOMContentLoaded", function() {
+        renderTabs();
+        renderCircles();
+    });
+
+    document.querySelectorAll(".type-option").forEach(function(btn){
+        btn.addEventListener("click", function(e){
+            e.preventDefault();
+            document.querySelectorAll(".type-option").forEach(function(b){b.classList.remove("active")});
+            this.classList.add("active");
+        });
+    });
+    </script>
+</body>
+</html>

@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>消息 - MBAi</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/messages.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- 顶部状态栏 -->
+        <header class="status-bar">
+            <div class="status-left">
+                <span class="time">9:41</span>
+            </div>
+            <div class="status-right">
+                <i class="fas fa-signal"></i>
+                <i class="fas fa-wifi"></i>
+                <i class="fas fa-battery-full"></i>
+            </div>
+        </header>
+
+        <!-- 顶部导航 -->
+        <nav class="top-nav">
+            <a href="../index.html" class="back-btn">
+                <i class="fas fa-arrow-left"></i>
+            </a>
+            <div class="nav-center">
+                <span class="page-title">消息</span>
+            </div>
+            <div class="nav-right">
+                <button class="nav-icon">
+                    <i class="fas fa-ellipsis-h"></i>
+                </button>
+            </div>
+        </nav>
+
+        <!-- AI秘书播报 -->
+        <div class="ai-secretary-banner">
+            <div class="secretary-avatar">
+                <i class="fas fa-robot"></i>
+            </div>
+            <div class="secretary-content">
+                <div class="secretary-greeting">
+                    <span class="greeting-text">早上好，陈志强</span>
+                    <span class="greeting-emoji">☕</span>
+                </div>
+                <p class="secretary-summary">AI 已为您匹配 <strong>3位</strong>潜在合作伙伴，并有 <strong>2条</strong>新活动通知</p>
+            </div>
+            <i class="fas fa-chevron-right"></i>
+        </div>
+
+        <!-- 分类标签 -->
+        <div class="message-tabs">
+            <button class="msg-tab active" data-type="all">
+                全部
+                <span class="tab-badge">5</span>
+            </button>
+            <button class="msg-tab" data-type="ai">
+                <i class="fas fa-robot"></i> AI匹配
+            </button>
+            <button class="msg-tab" data-type="circle">
+                <i class="fas fa-users"></i> 圈子
+            </button>
+            <button class="msg-tab" data-type="system">
+                <i class="fas fa-bell"></i> 系统
+            </button>
+        </div>
+
+        <!-- 主内容区 -->
+        <main class="main-content scrollable">
+            <!-- AI匹配消息 -->
+            <div class="message-group">
+                <div class="group-header">
+                    <span class="group-title">AI 匹配推荐</span>
+                    <span class="group-time">今天</span>
+                </div>
+
+                <!-- 匹配消息1 -->
+                <div class="message-item unread" onclick="location.href='chat.html?userId=2'">
+                    <div class="message-avatar">
+                        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100" alt="">
+                        <span class="ai-match-badge">
+                            <i class="fas fa-sparkles"></i>
+                        </span>
+                    </div>
+                    <div class="message-content">
+                        <div class="message-header">
+                            <span class="message-name">李雨桐的投资助手</span>
+                            <span class="message-time">10分钟前</span>
+                        </div>
+                        <p class="message-preview">Agent对话完成：发现你们在AI芯片领域可能有合作机会</p>
+                        <div class="message-tags">
+                            <span class="match-tag">匹配度 92%</span>
+                            <span class="domain-tag">人工智能</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 匹配消息2 -->
+                <div class="message-item" onclick="location.href='chat.html?userId=3'">
+                    <div class="message-avatar">
+                        <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100" alt="">
+                        <span class="ai-match-badge">
+                            <i class="fas fa-sparkles"></i>
+                        </span>
+                    </div>
+                    <div class="message-content">
+                        <div class="message-header">
+                            <span class="message-name">王海峰的技术顾问</span>
+                            <span class="message-time">3小时前</span>
+                        </div>
+                        <p class="message-preview">Agent对话完成：他对技术创业感兴趣，您可以聊聊</p>
+                        <div class="message-tags">
+                            <span class="match-tag">匹配度 85%</span>
+                            <span class="domain-tag">大数据</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 圈子消息 -->
+            <div class="message-group">
+                <div class="group-header">
+                    <span class="group-title">圈子动态</span>
+                    <span class="group-time">今天</span>
+                </div>
+
+                <!-- 圈子消息 -->
+                <div class="message-item unread" onclick="location.href='circle-detail.html?id=1'">
+                    <div class="message-avatar circle-avatar">
+                        <span>🏸</span>
+                    </div>
+                    <div class="message-content">
+                        <div class="message-header">
+                            <span class="message-name">GBA商羽联</span>
+                            <span class="message-time">1小时前</span>
+                        </div>
+                        <p class="message-preview">新活动发布：周末羽毛球友谊赛，还制8个名额</p>
+                        <div class="message-tags">
+                            <span class="activity-tag"><i class="fas fa-calendar"></i> 1月20日</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 连接消息 -->
+            <div class="message-group">
+                <div class="group-header">
+                    <span class="group-title">新连接</span>
+                    <span class="group-time">昨天</span>
+                </div>
+
+                <!-- 连接消息 -->
+                <div class="message-item" onclick="location.href='profile-view.html?userId=3'">
+                    <div class="message-avatar">
+                        <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100" alt="">
+                        <span class="connection-badge">
+                            <i class="fas fa-link"></i>
+                        </span>
+                    </div>
+                    <div class="message-content">
+                        <div class="message-header">
+                            <span class="message-name">王海峰</span>
+                            <span class="message-time">昨天 15:30</span>
+                        </div>
+                        <p class="message-preview">与您在「AI创业者联盟」产生了连接</p>
+                        <div class="message-tags">
+                            <span class="school-tag">清华经管</span>
+                            <span class="weight-tag">+15权重</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 系统通知 -->
+            <div class="message-group">
+                <div class="group-header">
+                    <span class="group-title">系统通知</span>
+                    <span class="group-time">近期</span>
+                </div>
+
+                <!-- 系统消息 -->
+                <div class="message-item system-item">
+                    <div class="message-avatar system-avatar">
+                        <i class="fas fa-user-check"></i>
+                    </div>
+                    <div class="message-content">
+                        <div class="message-header">
+                            <span class="message-name">认证提醒</span>
+                            <span class="message-time">2天前</span>
+                        </div>
+                        <p class="message-preview">您有 3 位校友等待您的认证，认证后可获得权重加成</p>
+                        <button class="action-btn-small" onclick="location.href='verify.html'">去认证</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // 分类标签切换
+        document.querySelectorAll('.msg-tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                document.querySelectorAll('.msg-tab').forEach(t => t.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>

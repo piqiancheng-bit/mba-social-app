@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>设置运动Agent - MBAi</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/agent-setup.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- 顶部状态栏 -->
+        <header class="status-bar">
+            <div class="status-left">
+                <span class="time">9:41</span>
+            </div>
+            <div class="status-right">
+                <i class="fas fa-signal"></i>
+                <i class="fas fa-wifi"></i>
+                <i class="fas fa-battery-full"></i>
+            </div>
+        </header>
+
+        <!-- 顶部导航 -->
+        <nav class="top-nav">
+            <a href="profile.html" class="back-btn">
+                <i class="fas fa-arrow-left"></i>
+            </a>
+            <div class="nav-center">
+                <span class="page-title">设置运动 Agent</span>
+            </div>
+            <div class="nav-right">
+                <button class="save-btn" onclick="saveAgent()">保存</button>
+            </div>
+        </nav>
+
+        <!-- 主内容区 -->
+        <main class="main-content scrollable">
+            <!-- Agent头部 -->
+            <section class="agent-header-section">
+                <div class="agent-icon-large sports">
+                    <i class="fas fa-basketball-ball"></i>
+                </div>
+                <h2>运动搭子 Agent</h2>
+                <p>帮你记录运动数据，匹配水平相当的运动搭子</p>
+            </section>
+
+            <!-- 语音/文字输入区 -->
+            <section class="voice-input-section">
+                <div class="section-header">
+                    <h3><i class="fas fa-microphone"></i> 语音描述</h3>
+                    <span class="optional-tag">推荐</span>
+                </div>
+                <p class="section-desc">用语音或文字描述你的运动经历，AI会自动提取关键信息</p>
+                
+                <div class="voice-input-box">
+                    <div class="voice-btn-container">
+                        <button class="voice-record-btn" id="voiceBtn" onclick="toggleVoiceRecord()">
+                            <i class="fas fa-microphone"></i>
+                        </button>
+                        <span class="voice-hint">点击开始说话</span>
+                    </div>
+                    <div class="voice-divider">
+                        <span>或</span>
+                    </div>
+                    <textarea class="text-input" id="voiceText" placeholder="例如：我打羽毛球大概有6年了，每周打两次，水平大概在业余中级，喜欢双打..."></textarea>
+                </div>
+
+                <!-- AI提取结果 -->
+                <div class="ai-extract-result" id="aiExtractResult" style="display: none;">
+                    <div class="extract-header">
+                        <i class="fas fa-robot"></i>
+                        <span>AI 已提取以下信息</span>
+                    </div>
+                    <div class="extract-items" id="extractItems">
+                        <!-- 动态填充 -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- 运动类型选择 -->
+            <section class="sport-type-section">
+                <div class="section-header">
+                    <h3><i class="fas fa-running"></i> 运动类型</h3>
+                </div>
+                <div class="sport-type-grid">
+                    <button class="sport-type-btn active" data-sport="badminton">
+                        <span class="sport-emoji">🏸</span>
+                        <span>羽毛球</span>
+                    </button>
+                    <button class="sport-type-btn" data-sport="tennis">
+                        <span class="sport-emoji">🎾</span>
+                        <span>网球</span>
+                    </button>
+                    <button class="sport-type-btn" data-sport="golf">
+                        <span class="sport-emoji">⛳</span>
+                        <span>高尔夫</span>
+                    </button>
+                    <button class="sport-type-btn" data-sport="basketball">
+                        <span class="sport-emoji">🏀</span>
+                        <span>篮球</span>
+                    </button>
+                    <button class="sport-type-btn" data-sport="swimming">
+                        <span class="sport-emoji">🏊</span>
+                        <span>游泳</span>
+                    </button>
+                    <button class="sport-type-btn" data-sport="other">
+                        <span class="sport-emoji">➕</span>
+                        <span>其他</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- 详细信息填写 -->
+            <section class="detail-form-section">
+                <div class="section-header">
+                    <h3><i class="fas fa-sliders-h"></i> 详细信息</h3>
+                </div>
+
+                <!-- 运动年限 -->
+                <div class="form-item">
+                    <label>运动年限</label>
+                    <div class="slider-container">
+                        <input type="range" min="0" max="20" value="3" class="slider" id="yearsSlider" oninput="updateSliderValue('years')">
+                        <div class="slider-labels">
+                            <span>新手</span>
+                            <span id="yearsValue">3年</span>
+                            <span>20年+</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 运动频率 -->
+                <div class="form-item">
+                    <label>运动频率</label>
+                    <div class="frequency-options">
+                        <button class="freq-btn" data-freq="1">偶尔</button>
+                        <button class="freq-btn active" data-freq="2">每周1-2次</button>
+                        <button class="freq-btn" data-freq="3">每周3次+</button>
+                        <button class="freq-btn" data-freq="4">几乎每天</button>
+                    </div>
+                </div>
+
+                <!-- 自我评分 -->
+                <div class="form-item">
+                    <label>自我评分</label>
+                    <div class="rating-container">
+                        <div class="rating-scale">
+                            <button class="rating-btn" data-rating="1">1</button>
+                            <button class="rating-btn" data-rating="2">2</button>
+                            <button class="rating-btn" data-rating="3">3</button>
+                            <button class="rating-btn active" data-rating="4">4</button>
+                            <button class="rating-btn" data-rating="5">5</button>
+                            <button class="rating-btn" data-rating="6">6</button>
+                            <button class="rating-btn" data-rating="7">7</button>
+                        </div>
+                        <div class="rating-labels">
+                            <span>入门</span>
+                            <span>业余中级</span>
+                            <span>专业</span>
+                        </div>
+                        <p class="rating-desc" id="ratingDesc">业余中级：掌握基本技术，有稳定的打法风格</p>
+                    </div>
+                </div>
+
+                <!-- 偏好时间 -->
+                <div class="form-item">
+                    <label>偏好时间</label>
+                    <div class="time-options">
+                        <button class="time-btn" data-time="morning">早晨</button>
+                        <button class="time-btn" data-time="afternoon">下午</button>
+                        <button class="time-btn active" data-time="evening">晚上</button>
+                        <button class="time-btn active" data-time="weekend">周末</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 视频上传区 -->
+            <section class="video-upload-section">
+                <div class="section-header">
+                    <h3><i class="fas fa-video"></i> 上传运动视频</h3>
+                    <span class="optional-tag">可选</span>
+                </div>
+                <p class="section-desc">AI 将分析你的动作，给出更精准的水平评估</p>
+
+                <div class="video-upload-box" id="videoUploadBox" onclick="triggerVideoUpload()">
+                    <input type="file" id="videoInput" accept="video/*" style="display:none" onchange="handleVideoUpload(event)">
+                    <div class="upload-placeholder" id="uploadPlaceholder">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <span>点击上传打球视频</span>
+                        <span class="upload-hint">支持 MP4、MOV 格式，最大 100MB</span>
+                    </div>
+                    <div class="video-preview" id="videoPreview" style="display:none">
+                        <video id="previewVideo" controls></video>
+                        <button class="remove-video-btn" onclick="removeVideo(event)">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- AI评判结果 -->
+                <div class="ai-analysis-result" id="aiAnalysisResult" style="display: none;">
+                    <div class="analysis-header">
+                        <div class="analysis-icon">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <div class="analysis-title">
+                            <h4>AI 水平评估</h4>
+                            <span class="analysis-status">分析完成</span>
+                        </div>
+                    </div>
+                    <div class="analysis-score">
+                        <div class="score-circle">
+                            <span class="score-value">4.2</span>
+                            <span class="score-label">级</span>
+                        </div>
+                        <div class="score-details">
+                            <div class="detail-item">
+                                <span class="detail-label">动作规范度</span>
+                                <div class="detail-bar"><div class="detail-fill" style="width: 75%"></div></div>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">步伐灵活性</span>
+                                <div class="detail-bar"><div class="detail-fill" style="width: 68%"></div></div>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">击球力量</span>
+                                <div class="detail-bar"><div class="detail-fill" style="width: 82%"></div></div>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="analysis-summary">你的正手高远球动作流畅，建议加强反手低手位练习。整体属于业余中高水平。</p>
+                </div>
+            </section>
+
+            <!-- 底部间距 -->
+            <div style="height: 100px;"></div>
+        </main>
+
+        <!-- 底部保存按钮 -->
+        <div class="bottom-action-bar">
+            <button class="save-agent-btn" onclick="saveAgent()">
+                <i class="fas fa-check"></i>
+                保存并启用 Agent
+            </button>
+        </div>
+    </div>
+
+    <script src="../js/agent-setup.js"></script>
+</body>
+</html>

@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>身份认证 - MBAi</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/verify.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="status-bar">
+            <div class="status-left"><span class="time">9:41</span></div>
+            <div class="status-right">
+                <i class="fas fa-signal"></i>
+                <i class="fas fa-wifi"></i>
+                <i class="fas fa-battery-full"></i>
+            </div>
+        </header>
+
+        <nav class="top-nav">
+            <div class="nav-left">
+                <button class="back-btn" onclick="history.back()">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <span class="page-title">认证与评价</span>
+            </div>
+            <div class="nav-right">
+                <button class="nav-icon" onclick="toggleManage()">
+                    <i class="fas fa-ellipsis-h"></i>
+                </button>
+            </div>
+        </nav>
+
+        <main class="main-content scrollable">
+            <!-- 用户头部卡片 -->
+            <section class="verify-profile-card">
+                <div class="vp-avatar-row">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200" alt="张明远" class="vp-avatar">
+                    <div class="vp-info">
+                        <h2 class="vp-name">张明远</h2>
+                        <p class="vp-title">智子星源 | 销售总监</p>
+                        <p class="vp-school"><i class="fas fa-graduation-cap"></i> 中欧 · EMBA 2023级 · 长青班</p>
+                    </div>
+                </div>
+                <div class="vp-stats">
+                    <div class="vp-stat">
+                        <i class="fas fa-user-check"></i>
+                        <span class="vp-stat-num" id="verifyNum">28</span>
+                        <span class="vp-stat-label">人认证身份</span>
+                    </div>
+                    <div class="vp-stat-divider"></div>
+                    <div class="vp-stat">
+                        <i class="fas fa-pen-fancy"></i>
+                        <span class="vp-stat-num">15</span>
+                        <span class="vp-stat-label">条关系描述</span>
+                    </div>
+                    <div class="vp-stat-divider"></div>
+                    <div class="vp-stat">
+                        <i class="fas fa-star"></i>
+                        <span class="vp-stat-num">12</span>
+                        <span class="vp-stat-label">条评价</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 认证身份按钮 -->
+            <section class="action-section">
+                <div class="section-title-row">
+                    <h3><i class="fas fa-shield-alt"></i> 认证 TA 的身份</h3>
+                </div>
+                <div class="verify-identity-box">
+                    <p class="verify-question">你认识张明远吗？帮 TA 认证身份，提升可信度</p>
+                    <button class="vi-btn confirmed" id="identityBtn" onclick="doVerifyIdentity()">
+                        <i class="fas fa-check-circle"></i> 我认证 TA 的身份
+                    </button>
+                </div>
+            </section>
+
+            <!-- 标签印象 -->
+            <section class="action-section">
+                <div class="section-title-row">
+                    <h3><i class="fas fa-tags"></i> 标签印象</h3>
+                </div>
+                <div class="impression-tags">
+                    <span class="imp-tag hot"><i class="fas fa-fire"></i> 超级人脉王 <em>18</em></span>
+                    <span class="imp-tag"><i class="fas fa-shuttle-van"></i> 网球达人 <em>14</em></span>
+                    <span class="imp-tag"><i class="fas fa-book"></i> 超级学霸 <em>11</em></span>
+                    <span class="imp-tag"><i class="fas fa-golf-ball"></i> 高尔夫老炮 <em>9</em></span>
+                    <span class="imp-tag"><i class="fas fa-handshake"></i> 靠谱合作者 <em>8</em></span>
+                    <span class="imp-tag"><i class="fas fa-lightbulb"></i> 创业导师 <em>6</em></span>
+                    <span class="imp-tag"><i class="fas fa-glass-cheers"></i> 社交达人 <em>5</em></span>
+                </div>
+            </section>
+
+            <!-- 关系描述列表 -->
+            <section class="action-section">
+                <div class="section-title-row">
+                    <h3><i class="fas fa-link"></i> 关系描述</h3>
+                    <span class="section-count">15条</span>
+                </div>
+                <div class="desc-list">
+                    <div class="desc-item">
+                        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100" alt class="desc-avatar">
+                        <div class="desc-content">
+                            <div class="desc-header">
+                                <span class="desc-name">李雨桐</span>
+                                <span class="desc-tag">合作伙伴</span>
+                            </div>
+                            <p class="desc-text">明远是我们在AI芯片领域最重要的合作伙伴，非常靠谱，执行力极强。</p>
+                            <span class="desc-time">3天前</span>
+                        </div>
+                    </div>
+                    <div class="desc-item">
+                        <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100" alt class="desc-avatar">
+                        <div class="desc-content">
+                            <div class="desc-header">
+                                <span class="desc-name">王海峰</span>
+                                <span class="desc-tag">同班同学</span>
+                            </div>
+                            <p class="desc-text">中欧EMBA长青班的同学，一起做过课题项目，思维敏捷。</p>
+                            <span class="desc-time">1周前</span>
+                        </div>
+                    </div>
+                    <div class="desc-item">
+                        <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100" alt class="desc-avatar">
+                        <div class="desc-content">
+                            <div class="desc-header">
+                                <span class="desc-name">刘子杰</span>
+                                <span class="desc-tag">业务上下游</span>
+                            </div>
+                            <p class="desc-text">明远帮我们对接了多个大湾区客户资源，很懂行业。</p>
+                            <span class="desc-time">2周前</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 评价列表 -->
+            <section class="action-section">
+                <div class="section-title-row">
+                    <h3><i class="fas fa-comment-alt"></i> 评价</h3>
+                    <span class="section-count">12条</span>
+                </div>
+                <div class="review-list">
+                    <div class="review-item">
+                        <div class="review-left">
+                            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100" alt class="review-avatar">
+                        </div>
+                        <div class="review-content">
+                            <div class="review-header">
+                                <span class="review-name">李雨桐</span>
+                                <span class="review-time">2天前</span>
+                            </div>
+                            <p class="review-text">明远非常有商业洞察力，对行业趋势的判断总是很准确。合作过几个项目都很愉快，强烈推荐！</p>
+                            <div class="review-footer">
+                                <button class="review-like" onclick="toggleLike(this)"><i class="far fa-thumbs-up"></i> 6</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="review-item">
+                        <div class="review-left">
+                            <div class="review-avatar anon-avatar"><i class="fas fa-user-secret"></i></div>
+                        </div>
+                        <div class="review-content">
+                            <div class="review-header">
+                                <span class="review-name anon">匿名校友</span>
+                                <span class="review-time">5天前</span>
+                            </div>
+                            <p class="review-text">球场上很拼，做事也很拼，是个值得信赖的人。虽然高尔夫差了点哈哈。</p>
+                            <div class="review-footer">
+                                <button class="review-like" onclick="toggleLike(this)"><i class="far fa-thumbs-up"></i> 3</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="review-item">
+                        <div class="review-left">
+                            <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100" alt class="review-avatar">
+                        </div>
+                        <div class="review-content">
+                            <div class="review-header">
+                                <span class="review-name">王海峰</span>
+                                <span class="review-time">1周前</span>
+                            </div>
+                            <p class="review-text">长青班最靠谱的班长，组织能力一流，班级活动全靠他张罗。</p>
+                            <div class="review-footer">
+                                <button class="review-like liked" onclick="toggleLike(this)"><i class="fas fa-thumbs-up"></i> 9</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="review-item">
+                        <div class="review-left">
+                            <div class="review-avatar anon-avatar"><i class="fas fa-user-secret"></i></div>
+                        </div>
+                        <div class="review-content">
+                            <div class="review-header">
+                                <span class="review-name anon">匿名校友</span>
+                                <span class="review-time">2周前</span>
+                            </div>
+                            <p class="review-text">华为生态的专家，帮我们团队解决了910B适配的大难题，技术和资源都很强。</p>
+                            <div class="review-footer">
+                                <button class="review-like" onclick="toggleLike(this)"><i class="far fa-thumbs-up"></i> 4</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 底部说明 -->
+            <section class="verify-footer-tip">
+                <i class="fas fa-info-circle"></i>
+                <p>认证与评价帮助构建可信社交网络，也让 Agent 更懂你的社交圈。你可以在设置中管理收到的评价。</p>
+            </section>
+
+            <!-- 底部留白，避免被悬浮栏遮挡 -->
+            <div style="height: 80px;"></div>
+        </main>
+
+        <!-- 认证后弹出的底部面板 -->
+        <div class="sheet-overlay" id="sheetOverlay" onclick="closeSheet()"></div>
+        <div class="bottom-sheet" id="bottomSheet">
+            <div class="sheet-handle" onclick="closeSheet()"><span></span></div>
+            <div class="sheet-header">
+                <div class="sheet-done-icon"><i class="fas fa-check-circle"></i></div>
+                <h3>已认证身份，再补充一下吧</h3>
+                <p>帮助 Agent 更懂你们的关系</p>
+            </div>
+            <div class="sheet-body">
+                <div class="sheet-section">
+                    <h4><span class="step-num">1</span> 你们是什么关系？</h4>
+                    <div class="quick-tags">
+                        <button class="quick-tag" onclick="selectTag(this)">同班同学</button>
+                        <button class="quick-tag" onclick="selectTag(this)">同校校友</button>
+                        <button class="quick-tag" onclick="selectTag(this)">合作伙伴</button>
+                        <button class="quick-tag" onclick="selectTag(this)">老朋友</button>
+                        <button class="quick-tag" onclick="selectTag(this)">业务上下游</button>
+                        <button class="quick-tag" onclick="selectTag(this)">投资人</button>
+                        <button class="quick-tag" onclick="selectTag(this)">同事</button>
+                        <button class="quick-tag" onclick="selectTag(this)">师兄/师姐</button>
+                    </div>
+                </div>
+                <div class="sheet-section">
+                    <h4><span class="step-num">2</span> 补充描述（可选）</h4>
+                    <div class="desc-input-box">
+                        <textarea id="descInput" placeholder="描述你和 TA 的关系，例如一起做过什么项目..." rows="2"></textarea>
+                        <div class="input-actions">
+                            <button class="voice-btn" onclick="toggleVoice(this)">
+                                <i class="fas fa-microphone"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="voice-recording hidden" id="voicePanel">
+                        <div class="voice-wave">
+                            <span></span><span></span><span></span><span></span><span></span>
+                        </div>
+                        <p>正在录音...</p>
+                        <button class="voice-stop-btn" onclick="stopVoice()">完成录音</button>
+                    </div>
+                </div>
+                <div class="sheet-section">
+                    <h4><span class="step-num">3</span> 给 TA 贴标签（可选）</h4>
+                    <div class="quick-tags">
+                        <button class="quick-tag" onclick="selectImpTag(this)">🔥 超级人脉王</button>
+                        <button class="quick-tag" onclick="selectImpTag(this)">🎾 网球达人</button>
+                        <button class="quick-tag" onclick="selectImpTag(this)">📚 超级学霸</button>
+                        <button class="quick-tag" onclick="selectImpTag(this)">⛳ 高尔夫老炮</button>
+                        <button class="quick-tag" onclick="selectImpTag(this)">🤝 靠谱合作者</button>
+                        <button class="quick-tag" onclick="selectImpTag(this)">💡 创业导师</button>
+                        <button class="quick-tag" onclick="selectImpTag(this)">🍸 社交达人</button>
+                        <button class="quick-tag" onclick="selectImpTag(this)">🎯 行业专家</button>
+                    </div>
+                </div>
+                <div class="sheet-section">
+                    <h4><span class="step-num">4</span> 写一句评价（可选）</h4>
+                    <div class="desc-input-box">
+                        <textarea id="reviewInput" placeholder="对 TA 的评价..." rows="2"></textarea>
+                    </div>
+                    <label class="anon-toggle">
+                        <input type="checkbox" id="anonCheck">
+                        <span class="anon-slider"></span>
+                        <span class="anon-label">匿名评价</span>
+                    </label>
+                </div>
+                <button class="sheet-submit-btn" onclick="submitAll()">
+                    <i class="fas fa-paper-plane"></i> 提交
+                </button>
+                <button class="sheet-skip-btn" onclick="closeSheet()">跳过，仅认证身份</button>
+            </div>
+        </div>
+
+        <!-- 悬浮操作栏 -->
+        <div class="float-actions">
+            <button class="float-btn" onclick="contactSecretary()">
+                <i class="fas fa-robot"></i>
+                <span>联系秘书</span>
+            </button>
+            <button class="float-btn" onclick="contactPerson()">
+                <i class="fas fa-user"></i>
+                <span>联系真人</span>
+            </button>
+            <button class="float-btn" onclick="toggleFav(this)">
+                <i class="far fa-star"></i>
+                <span>收藏</span>
+            </button>
+            <button class="float-btn next" onclick="goNext()">
+                <i class="fas fa-arrow-right"></i>
+                <span>下一个</span>
+            </button>
+        </div>
+    </div>
+
+    <div class="toast-container" id="toast"></div>
+    <script src="../js/verify.js"></script>
+</body>
+</html>

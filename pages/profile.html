@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>我的 - MBAi</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/profile.css">
+    <link rel="stylesheet" href="../css/memory.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- 顶部状态栏 -->
+        <header class="status-bar">
+            <div class="status-left">
+                <span class="time">9:41</span>
+            </div>
+            <div class="status-right">
+                <i class="fas fa-signal"></i>
+                <i class="fas fa-wifi"></i>
+                <i class="fas fa-battery-full"></i>
+            </div>
+        </header>
+
+        <!-- 顶部导航 -->
+        <nav class="top-nav">
+            <div class="nav-left">
+                <span class="page-title">我的</span>
+            </div>
+            <div class="nav-right">
+                <button class="nav-icon settings-btn">
+                    <i class="fas fa-cog"></i>
+                </button>
+            </div>
+        </nav>
+
+        <!-- 主内容区 -->
+        <main class="main-content scrollable">
+            <!-- 个人信息卡片 -->
+            <section class="profile-header-card">
+                <div class="profile-cover">
+                    <div class="cover-gradient"></div>
+                </div>
+                <div class="profile-info">
+                    <div class="avatar-wrapper">
+                        <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=200" alt="我的头像" class="profile-avatar">
+                        <span class="avatar-edit">
+                            <i class="fas fa-camera"></i>
+                        </span>
+                    </div>
+                    <h1 class="profile-name">陈志强</h1>
+                    <p class="profile-title">智子星源 | CTO</p>
+                    
+                    <div class="profile-school" onclick="location.href='#'">
+                        <i class="fas fa-graduation-cap"></i>
+                        <span>清华大学经管学院 · EMBA 2023级 · 科技班</span>
+                        <i class="fas fa-chevron-right"></i>
+                    </div>
+
+                    <!-- 认证状态 -->
+                    <div class="verify-status" onclick="location.href='verify.html'" style="cursor:pointer;">
+                        <div class="verify-badge-large">
+                            <i class="fas fa-check-circle"></i>
+                            <span>已认证 MBA</span>
+                        </div>
+                        <div class="verify-count">
+                            <span class="count-num">35</span>
+                            <span class="count-label">人认证</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 关系权重卡片 -->
+            <section class="connection-weight-card">
+                <div class="card-header">
+                    <h3><i class="fas fa-chart-line"></i> 关系权重</h3>
+                    <span class="weight-score">892</span>
+                </div>
+                <div class="weight-breakdown">
+                    <div class="weight-item">
+                        <div class="weight-icon project">
+                            <i class="fas fa-project-diagram"></i>
+                        </div>
+                        <div class="weight-info">
+                            <span class="weight-label">项目协作</span>
+                            <span class="weight-value">+320</span>
+                        </div>
+                    </div>
+                    <div class="weight-item">
+                        <div class="weight-icon activity">
+                            <i class="fas fa-calendar-check"></i>
+                        </div>
+                        <div class="weight-info">
+                            <span class="weight-label">活动参与</span>
+                            <span class="weight-value">+185</span>
+                        </div>
+                    </div>
+                    <div class="weight-item">
+                        <div class="weight-icon circle">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="weight-info">
+                            <span class="weight-label">圈子互动</span>
+                            <span class="weight-value">+245</span>
+                        </div>
+                    </div>
+                    <div class="weight-item">
+                        <div class="weight-icon verify">
+                            <i class="fas fa-user-check"></i>
+                        </div>
+                        <div class="weight-info">
+                            <span class="weight-label">好友认证</span>
+                            <span class="weight-value">+142</span>
+                        </div>
+                    </div>
+                </div>
+                <p class="weight-tip">关系权重基于真实互动计算，而非简单的加好友关系</p>
+            </section>
+
+            <!-- 我的 Agent 集群 -->
+            <section class="agents-section">
+                <div class="section-header">
+                    <h3><i class="fas fa-robot"></i> 我的 Agent</h3>
+                    <button class="add-agent-btn">
+                        <i class="fas fa-plus"></i> 添加
+                    </button>
+                </div>
+                
+                <div class="agents-grid">
+                    <!-- 秘书Agent -->
+                    <div class="agent-card" onclick="location.href='agent-edit.html?type=secretary'">
+                        <div class="agent-card-header">
+                            <div class="agent-icon-large secretary">
+                                <i class="fas fa-user-tie"></i>
+                            </div>
+                            <span class="agent-status-badge online">在线</span>
+                        </div>
+                        <h4>商务秘书</h4>
+                        <p>已为您匹配 12 位潜在合作伙伴</p>
+                        <div class="agent-stats">
+                            <span><i class="fas fa-comments"></i> 156次对话</span>
+                            <span><i class="fas fa-handshake"></i> 8个项目</span>
+                        </div>
+                    </div>
+
+                    <!-- 运动Agent -->
+                    <div class="agent-card" onclick="location.href='agent-edit.html?type=sports'">
+                        <div class="agent-card-header">
+                            <div class="agent-icon-large sports">
+                                <i class="fas fa-basketball-ball"></i>
+                            </div>
+                            <span class="agent-status-badge online">在线</span>
+                        </div>
+                        <h4>羽毛球搭子</h4>
+                        <p>水平: 4.0级 · 运动年限 6年</p>
+                        <div class="agent-stats">
+                            <span><i class="fas fa-running"></i> 23场比赛</span>
+                            <span><i class="fas fa-trophy"></i> 胜率68%</span>
+                        </div>
+                    </div>
+
+                    <!-- 添加新Agent -->
+                    <div class="agent-card add-card">
+                        <div class="add-icon">
+                            <i class="fas fa-plus"></i>
+                        </div>
+                        <h4>创建新 Agent</h4>
+                        <p>投资、高尔夫、读书会...</p>
+                    </div>
+                </div>
+            </section>
+
+
+            <!-- 私密记忆库 -->
+            <section class="memory-bank-section" id="memoryBankSection">
+                <div id="memoryBankContainer"></div>
+            </section>
+            <!-- 快捷入口 -->
+            <section class="quick-entries">
+                <div class="entry-item" onclick="location.href='my-connections.html'">
+                    <div class="entry-icon">
+                        <i class="fas fa-link"></i>
+                    </div>
+                    <div class="entry-info">
+                        <span class="entry-title">我的连接</span>
+                        <span class="entry-count">128人</span>
+                    </div>
+                    <i class="fas fa-chevron-right"></i>
+                </div>
+
+                <div class="entry-item" onclick="location.href='my-projects.html'">
+                    <div class="entry-icon">
+                        <i class="fas fa-briefcase"></i>
+                    </div>
+                    <div class="entry-info">
+                        <span class="entry-title">我的项目</span>
+                        <span class="entry-count">8个</span>
+                    </div>
+                    <i class="fas fa-chevron-right"></i>
+                </div>
+
+                <div class="entry-item" onclick="location.href='verify.html'">
+                    <div class="entry-icon invite">
+                        <i class="fas fa-user-plus"></i>
+                    </div>
+                    <div class="entry-info">
+                        <span class="entry-title">邀请校友认证</span>
+                        <span class="entry-desc">提升关系权重</span>
+                    </div>
+                    <i class="fas fa-chevron-right"></i>
+                </div>
+
+                <div class="entry-item" onclick="location.href='membership.html'">
+                    <div class="entry-icon premium">
+                        <i class="fas fa-crown"></i>
+                    </div>
+                    <div class="entry-info">
+                        <span class="entry-title">高级会员</span>
+                        <span class="entry-desc">解锁更多功能</span>
+                    </div>
+                    <i class="fas fa-chevron-right"></i>
+                </div>
+            </section>
+        </main>
+
+        <!-- 底部导航 -->
+        <nav class="bottom-nav">
+            <a href="../index.html" class="nav-item">
+                <i class="fas fa-compass"></i>
+                <span>发现</span>
+            </a>
+            <a href="connections.html" class="nav-item">
+                <i class="fas fa-project-diagram"></i>
+                <span>关系</span>
+            </a>
+            <a href="circles.html" class="nav-item">
+                <i class="fas fa-users"></i>
+                <span>圈子</span>
+            </a>
+            <a href="profile.html" class="nav-item active">
+                <i class="fas fa-user"></i>
+                <span>我的</span>
+            </a>
+        </nav>
+    </div>
+    <script src="../js/memory.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            MemoryListRenderer.render('memoryBankContainer');
+        });
+    </script>
+</body>
+</html>

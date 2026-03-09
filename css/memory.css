@@ -1,0 +1,351 @@
+/* ==================== */
+/* 私密记忆库样式        */
+/* ==================== */
+
+/* ---------- 顶部弹窗 ---------- */
+.memory-toast-overlay {
+    position: fixed;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    max-width: 430px;
+    width: 100%;
+    z-index: 9999;
+    pointer-events: none;
+}
+
+.memory-toast {
+    pointer-events: auto;
+    margin: 12px 16px 0;
+    background: var(--bg-card);
+    border-radius: var(--radius-xl);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.18);
+    border: 1px solid var(--border-color);
+    overflow: hidden;
+    animation: memorySlideIn 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+    transform-origin: top center;
+}
+
+.memory-toast.hiding {
+    animation: memorySlideOut 0.3s cubic-bezier(0.55, 0, 1, 0.45) forwards;
+}
+
+@keyframes memorySlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-100%);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes memorySlideOut {
+    from {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    to {
+        opacity: 0;
+        transform: translateY(-100%);
+    }
+}
+
+.memory-toast-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 16px 8px;
+}
+
+.memory-toast-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 14px;
+    flex-shrink: 0;
+}
+
+.memory-toast-title {
+    flex: 1;
+}
+
+.memory-toast-title h4 {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin: 0;
+}
+
+.memory-toast-title span {
+    font-size: 11px;
+    color: var(--text-muted);
+}
+
+.memory-toast-close {
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    font-size: 14px;
+    cursor: pointer;
+    padding: 4px;
+}
+
+.memory-toast-body {
+    padding: 0 16px;
+    font-size: 13px;
+    color: var(--text-secondary);
+    line-height: 1.6;
+}
+
+.memory-toast-body .memory-content {
+    background: #f3f0ff;
+    border-left: 3px solid #8b5cf6;
+    padding: 10px 12px;
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    margin-top: 4px;
+    font-size: 13px;
+    color: var(--text-primary);
+}
+
+.memory-toast-source {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 6px 16px 0;
+    font-size: 11px;
+    color: var(--text-muted);
+}
+
+.memory-toast-source i {
+    font-size: 10px;
+}
+
+.memory-toast-actions {
+    display: flex;
+    gap: 10px;
+    padding: 12px 16px;
+}
+
+.memory-toast-actions button {
+    flex: 1;
+    padding: 9px 0;
+    border-radius: var(--radius-md);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    transition: all 0.2s;
+}
+
+.memory-accept-btn {
+    background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+    color: white;
+}
+
+.memory-accept-btn:active {
+    transform: scale(0.97);
+}
+
+.memory-reject-btn {
+    background: var(--bg-color);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-color) !important;
+}
+
+.memory-reject-btn:active {
+    background: var(--border-color);
+}
+
+/* ---------- Profile 页 - 记忆库入口与列表 ---------- */
+.memory-bank-section {
+    margin: 12px 16px;
+    background: var(--bg-card);
+    border-radius: var(--radius-xl);
+    border: 1px solid var(--border-color);
+    overflow: hidden;
+}
+
+.memory-bank-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 16px 10px;
+}
+
+.memory-bank-header-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.memory-bank-header-left .mem-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 12px;
+}
+
+.memory-bank-header-left h3 {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.memory-bank-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: #fef3c7;
+    color: #92400e;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.memory-bank-tabs {
+    display: flex;
+    gap: 0;
+    padding: 0 16px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.mem-tab {
+    flex: 1;
+    text-align: center;
+    padding: 8px 0;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-muted);
+    border: none;
+    background: none;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s;
+}
+
+.mem-tab.active {
+    color: #6366f1;
+    border-bottom-color: #6366f1;
+}
+
+.memory-list {
+    max-height: 320px;
+    overflow-y: auto;
+}
+
+.memory-item {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border-color);
+    animation: memItemIn 0.3s ease;
+}
+
+.memory-item:last-child {
+    border-bottom: none;
+}
+
+@keyframes memItemIn {
+    from { opacity: 0; transform: translateX(-8px); }
+    to   { opacity: 1; transform: translateX(0); }
+}
+
+.memory-item-top {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 8px;
+}
+
+.mem-item-icon {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #f3f0ff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #6366f1;
+    font-size: 11px;
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+.mem-item-text {
+    flex: 1;
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--text-primary);
+}
+
+.mem-item-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-left: 34px;
+}
+
+.mem-item-source {
+    font-size: 11px;
+    color: var(--text-muted);
+}
+
+.mem-item-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.mem-item-actions button {
+    padding: 4px 14px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    transition: all 0.2s;
+}
+
+.mem-item-accept {
+    background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+    color: white;
+}
+
+.mem-item-reject {
+    background: var(--bg-color);
+    color: var(--text-muted);
+    border: 1px solid var(--border-color) !important;
+}
+
+.memory-empty {
+    text-align: center;
+    padding: 32px 16px;
+    color: var(--text-muted);
+    font-size: 13px;
+}
+
+.memory-empty i {
+    font-size: 28px;
+    margin-bottom: 8px;
+    display: block;
+    color: var(--border-color);
+}
+
+.mem-accepted {
+    opacity: 0.5;
+}
+
+.mem-accepted .mem-item-text {
+    text-decoration: line-through;
+    text-decoration-color: var(--text-muted);
+}

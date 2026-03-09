@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>AI 对话 - MBAi</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/chat.css">
+    <link rel="stylesheet" href="../css/memory.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="status-bar">
+            <div class="status-left"><span class="time">9:41</span></div>
+            <div class="status-right">
+                <i class="fas fa-signal"></i>
+                <i class="fas fa-wifi"></i>
+                <i class="fas fa-battery-full"></i>
+            </div>
+        </header>
+
+        <nav class="chat-nav">
+            <a href="../index.html" class="back-btn">
+                <i class="fas fa-arrow-left"></i>
+            </a>
+            <div class="chat-target" id="chatTarget">
+                <div class="target-avatar">
+                    <img src="" alt="" id="targetAvatar">
+                    <span class="agent-badge" id="agentBadge">
+                        <i class="fas fa-robot"></i>
+                    </span>
+                </div>
+                <div class="target-info">
+                    <div class="target-name" id="targetName">秘书 Agent</div>
+                    <div class="target-status" id="targetStatus">在线</div>
+                </div>
+            </div>
+            <button class="more-btn" onclick="toggleAgentCard()">
+                <i class="fas fa-info-circle"></i>
+            </button>
+        </nav>
+
+        <!-- Agent信息卡片 -->
+        <div class="agent-info-card collapsed" id="agentInfoCard">
+            <div class="agent-card-header">
+                <div class="agent-card-icon">
+                    <i class="fas fa-user-tie"></i>
+                </div>
+                <div class="agent-card-title">
+                    <h3 id="agentCardName">商务秘书</h3>
+                    <p id="agentCardDesc">基于用户授权信息训练的AI助手</p>
+                </div>
+            </div>
+            <div class="agent-card-body">
+                <div class="agent-capability">
+                    <span class="capability-tag">商务合作匹配</span>
+                    <span class="capability-tag">行业背景介绍</span>
+                    <span class="capability-tag">需求对接</span>
+                    <span class="capability-tag">代表沟通</span>
+                </div>
+            </div>
+            <button class="collapse-btn" onclick="toggleAgentCard()">
+                <i class="fas fa-chevron-up"></i>
+            </button>
+        </div>
+
+        <!-- 聊天内容区 -->
+        <main class="chat-content" id="chatContent">
+            <div class="chat-messages" id="chatMessages"></div>
+        </main>
+
+        <!-- 快捷回复 -->
+        <div class="quick-replies" id="quickReplies"></div>
+
+        <!-- 输入区 -->
+        <div class="chat-input-area">
+            <button class="input-action-btn voice-btn">
+                <i class="fas fa-microphone"></i>
+            </button>
+            <div class="input-wrapper">
+                <input type="text" id="messageInput" placeholder="输入消息..." autocomplete="off">
+            </div>
+            <button class="input-action-btn send-btn" id="sendBtn">
+                <i class="fas fa-paper-plane"></i>
+            </button>
+        </div>
+    </div>
+
+    <script src="../js/data.js"></script>
+    <script src="../js/memory.js"></script>
+    <script src="../js/chat.js"></script>
+</body>
+</html>

@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>关系 - MBAi</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/connections.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- 顶部状态栏 -->
+        <header class="status-bar">
+            <div class="status-left">
+                <span class="time">9:41</span>
+            </div>
+            <div class="status-right">
+                <i class="fas fa-signal"></i>
+                <i class="fas fa-wifi"></i>
+                <i class="fas fa-battery-full"></i>
+            </div>
+        </header>
+
+        <!-- 顶部导航 -->
+        <nav class="top-nav">
+            <div class="nav-left">
+                <span class="page-title">关系</span>
+            </div>
+            <div class="nav-right">
+                <button class="nav-icon search-btn">
+                    <i class="fas fa-search"></i>
+                </button>
+            </div>
+        </nav>
+
+        <!-- 关系网络可视化 -->
+        <div class="network-visualization">
+            <div class="network-center">
+                <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=100" alt="我" class="my-avatar">
+                <span class="my-name">我</span>
+            </div>
+            
+            <!-- 连接节点 -->
+            <div class="connection-node" style="top: 15%; left: 20%;">
+                <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=60" alt="">
+                <span class="node-weight">92</span>
+            </div>
+            <div class="connection-node" style="top: 10%; left: 60%;">
+                <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=60" alt="">
+                <span class="node-weight">85</span>
+            </div>
+            <div class="connection-node" style="top: 35%; left: 80%;">
+                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=60" alt="">
+                <span class="node-weight">78</span>
+            </div>
+            <div class="connection-node" style="top: 60%; left: 75%;">
+                <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=60" alt="">
+                <span class="node-weight">65</span>
+            </div>
+            <div class="connection-node" style="top: 70%; left: 25%;">
+                <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=60" alt="">
+                <span class="node-weight">58</span>
+            </div>
+            
+            <!-- 连接线 - SVG -->
+            <svg class="connection-lines" viewBox="0 0 100 100" preserveAspectRatio="none">
+                <line x1="50" y1="50" x2="25" y2="20" class="line strong"/>
+                <line x1="50" y1="50" x2="65" y2="15" class="line strong"/>
+                <line x1="50" y1="50" x2="82" y2="40" class="line medium"/>
+                <line x1="50" y1="50" x2="78" y2="65" class="line medium"/>
+                <line x1="50" y1="50" x2="28" y2="75" class="line weak"/>
+            </svg>
+        </div>
+
+        <!-- 说明文字 -->
+        <div class="network-hint">
+            <i class="fas fa-info-circle"></i>
+            <span>关系网络基于真实互动构建，而非简单的加好友</span>
+        </div>
+
+        <!-- 主内容区 -->
+        <main class="main-content scrollable">
+            <!-- 统计概览 -->
+            <section class="stats-overview">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-link"></i>
+                    </div>
+                    <div class="stat-value">128</div>
+                    <div class="stat-label">总连接</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon strong">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <div class="stat-value">23</div>
+                    <div class="stat-label">强关系</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon project">
+                        <i class="fas fa-handshake"></i>
+                    </div>
+                    <div class="stat-value">8</div>
+                    <div class="stat-label">合作项目</div>
+                </div>
+            </section>
+
+            <!-- 关系分类 -->
+            <section class="connection-categories">
+                <div class="section-header">
+                    <h3>关系来源</h3>
+                </div>
+                
+                <div class="category-list">
+                    <div class="category-item" onclick="filterByCategory('project')">
+                        <div class="category-icon project">
+                            <i class="fas fa-project-diagram"></i>
+                        </div>
+                        <div class="category-info">
+                            <span class="category-name">项目协作</span>
+                            <span class="category-desc">通过共同项目建立的连接</span>
+                        </div>
+                        <span class="category-count">32人</span>
+                    </div>
+                    
+                    <div class="category-item" onclick="filterByCategory('circle')">
+                        <div class="category-icon circle">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="category-info">
+                            <span class="category-name">圈子互动</span>
+                            <span class="category-desc">在同一圈子产生的连接</span>
+                        </div>
+                        <span class="category-count">56人</span>
+                    </div>
+                    
+                    <div class="category-item" onclick="filterByCategory('activity')">
+                        <div class="category-icon activity">
+                            <i class="fas fa-calendar-check"></i>
+                        </div>
+                        <div class="category-info">
+                            <span class="category-name">活动参与</span>
+                            <span class="category-desc">共同参加活动建立的连接</span>
+                        </div>
+                        <span class="category-count">28人</span>
+                    </div>
+                    
+                    <div class="category-item" onclick="filterByCategory('ai')">
+                        <div class="category-icon ai">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <div class="category-info">
+                            <span class="category-name">AI 匹配</span>
+                            <span class="category-desc">Agent 自动匹配建立的连接</span>
+                        </div>
+                        <span class="category-count">12人</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 最近互动 -->
+            <section class="recent-interactions">
+                <div class="section-header">
+                    <h3>最近互动</h3>
+                    <a href="#" class="see-all">查看全部</a>
+                </div>
+
+                <div class="interaction-list">
+                    <!-- 互动项1 -->
+                    <div class="interaction-item">
+                        <div class="interaction-avatar">
+                            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=60" alt="">
+                        </div>
+                        <div class="interaction-info">
+                            <div class="interaction-header">
+                                <span class="interaction-name">李雨桐</span>
+                                <span class="weight-change">+12</span>
+                            </div>
+                            <p class="interaction-desc">共同参与了「AI创业项目路演会」</p>
+                            <span class="interaction-time">2小时前</span>
+                        </div>
+                    </div>
+
+                    <!-- 互动项2 -->
+                    <div class="interaction-item">
+                        <div class="interaction-avatar">
+                            <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=60" alt="">
+                        </div>
+                        <div class="interaction-info">
+                            <div class="interaction-header">
+                                <span class="interaction-name">王海峰</span>
+                                <span class="weight-change">+8</span>
+                            </div>
+                            <p class="interaction-desc">Agent 匹配对话完成，发现合作可能</p>
+                            <span class="interaction-time">5小时前</span>
+                        </div>
+                    </div>
+
+                    <!-- 互动项3 -->
+                    <div class="interaction-item">
+                        <div class="interaction-avatar">
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=60" alt="">
+                        </div>
+                        <div class="interaction-info">
+                            <div class="interaction-header">
+                                <span class="interaction-name">张明远</span>
+                                <span class="weight-change">+5</span>
+                            </div>
+                            <p class="interaction-desc">一起在 GBA商羽联 打了球</p>
+                            <span class="interaction-time">昨天</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- 底部导航 -->
+        <nav class="bottom-nav">
+            <a href="../index.html" class="nav-item">
+                <i class="fas fa-compass"></i>
+                <span>发现</span>
+            </a>
+            <a href="connections.html" class="nav-item active">
+                <i class="fas fa-project-diagram"></i>
+                <span>关系</span>
+            </a>
+            <a href="circles.html" class="nav-item">
+                <i class="fas fa-users"></i>
+                <span>圈子</span>
+            </a>
+            <a href="profile.html" class="nav-item">
+                <i class="fas fa-user"></i>
+                <span>我的</span>
+            </a>
+        </nav>
+    </div>
+
+    <script>
+        function filterByCategory(category) {
+            console.log('Filter by:', category);
+        }
+    </script>
+</body>
+</html>
